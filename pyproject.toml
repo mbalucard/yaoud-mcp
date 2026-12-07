@@ -1,0 +1,27 @@
+[project]
+name = "yaoud-mcp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Da曙光wn", email = "66196727+mbalucard@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "concurrent-log-handler>=0.9.31",
+    "dotenv>=0.9.9",
+    "ipykernel>=7.4.0",
+    "langchain>=1.5.2",
+    "langchain-mcp-adapters>=0.3.2",
+    "mcp>=1.30.0",
+    "pycryptodome>=4.7.0",
+    "redis>=8.2.0",
+    "setuptools>=84.2.1",
+]
+
+[project.scripts]
+yaoud-mcp = "yaoud_mcp.mcp_main:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
