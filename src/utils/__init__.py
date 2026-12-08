@@ -4,8 +4,8 @@
     - RedisManager: Redis连接管理器
 """
 
-from yaoud_mcp.utils.logger_manager import LoggerManager
-from yaoud_mcp.utils.redis_link import RedisManager
+from utils.logger_manager import LoggerManager
+from utils.redis_link import RedisManager
 
 
 __all__ = [

@@ -6,7 +6,6 @@
 import logging
 from concurrent_log_handler import ConcurrentRotatingFileHandler
 from configs.service_config import ConfigLogFile
-from configs.general_config import FilePath
 
 class LoggerManager:
     """统一的日志管理器"""

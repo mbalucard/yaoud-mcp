@@ -6,13 +6,15 @@
 """
 import os
 import dotenv
+from configs.general_config import FilePath
+from pathlib import Path
 
 dotenv.load_dotenv()
 
 
 class ConfigLogFile:
     """配置日志文件"""
-    LOG_FILE_PATH = "logfile/app.log"
+    LOG_FILE_PATH = Path(FilePath.ROOT_PATH,"logfile/app.log")
     if not os.path.exists(os.path.dirname(LOG_FILE_PATH)):
         os.makedirs(os.path.dirname(LOG_FILE_PATH))
     MAX_BYTES = 5*1024*1024

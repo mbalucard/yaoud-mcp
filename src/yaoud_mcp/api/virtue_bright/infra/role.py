@@ -4,10 +4,9 @@
 """
 
 from httpx import AsyncClient
-from typing import Optional, List
 
 from configs.api_config import yaoud_env
-from yaoud_mcp.api.virtue_bright.general_tools import timestamp, get_current_date, get_date_start_and_end_time
+from yaoud_mcp.api.virtue_bright.general_tools import timestamp
 
 base_url = f"{yaoud_env['url']}/infra/role"
 TTL = yaoud_env["timeout"]

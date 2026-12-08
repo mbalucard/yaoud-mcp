@@ -4,10 +4,7 @@ Redis连接管理
 """
 import redis.asyncio as redis
 
-from yaoud_mcp.configs.service_config import ConfigRedis
-from yaoud_mcp.utils.logger_manager import LoggerManager
-
-logger = LoggerManager.get_logger(name="redis_link")
+from configs.service_config import ConfigRedis
 
 
 class RedisManager:

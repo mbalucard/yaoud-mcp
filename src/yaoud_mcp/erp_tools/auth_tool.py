@@ -6,9 +6,9 @@
 import json
 import os
 from typing import Optional
-from yaoud_mcp.utils.redis_link import RedisManager
+from utils.redis_link import RedisManager
 from yaoud_mcp.api.virtue_bright.auth import get_authorization, logout
-from yaoud_mcp.utils.logger_manager import LoggerManager
+from utils.logger_manager import LoggerManager
 from dotenv import load_dotenv
 
 load_dotenv()

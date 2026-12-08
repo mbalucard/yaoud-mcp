@@ -4,11 +4,11 @@
 
 from mcp.server.fastmcp import FastMCP
 from redis.asyncio import Redis
-from yaoud_mcp.configs.service_config import ConfigMCP
+from configs.service_config import ConfigMCP
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from yaoud_mcp.utils.redis_link import RedisManager
-from yaoud_mcp.utils.logger_manager import LoggerManager
+from utils.redis_link import RedisManager
+from utils.logger_manager import LoggerManager
 
 
 logger = LoggerManager.get_logger(__name__)

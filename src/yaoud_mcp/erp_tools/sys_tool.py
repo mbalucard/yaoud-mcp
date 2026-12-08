@@ -131,8 +131,7 @@ async def login_erp(
             current_status = response.get("currentStatus")
             resource = response.get("resource")
         else:
-            logger.error(f"ERP系统资源中不存在该机构ID,mes:{organ_id}")
-            return {"error": "ERP系统资源中不存在该机构ID"}
+            logger.error(f"用户ERP系统资源中不存在该机构ID,mes:{organ_id}")
     return {
         "authorization": authorization,
         "currentStatus": current_status,
