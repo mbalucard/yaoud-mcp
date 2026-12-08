@@ -7,6 +7,8 @@ wheels/
 *.egg-info
 .cursor/
 .vscode/
+.DS_Store
+logfile
 
 # Virtual environments
 .venv
