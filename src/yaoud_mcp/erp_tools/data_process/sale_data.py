@@ -3,6 +3,7 @@
     - shop_sale_data_process: 门店销售数据处理-查询用
     - shop_sale_summary_data_process: 门店销售汇总数据处理
     - store_goods_retail_data_process: 门店商品汇总报表数据处理
+    - store_goods_retail_summary_data_process: 门店商品汇总报表汇总数据处理
 """
 
 from typing import List
@@ -118,8 +119,7 @@ def shop_sale_summary_data_process(data_json: dict):
 
 def store_goods_retail_data_process(
     data_json: list[dict],
-    is_store_summary: bool = False,
-):
+    is_store_summary: bool = False,):
     """
     门店商品汇总报表数据处理
     用以处理德明接口 store_goods_retail_report 返回的数据

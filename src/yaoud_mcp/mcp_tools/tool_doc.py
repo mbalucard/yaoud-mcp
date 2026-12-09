@@ -1,12 +1,12 @@
 """
 工具文档
+    - get_tool_docs: 读取工具说明
 """
 
 from pathlib import Path
-from typing import Annotated, Any, Optional
+from typing import Annotated
 
 from yaoud_mcp.server import mcp
-from mcp.types import Annotations
 from pydantic import Field
 
 from configs.general_config import FilePath
@@ -26,12 +26,13 @@ def get_tool_docs(
     """
     按工具名读取说明文档
     Args:
-        tool_name(str): 工具名，如 get_goods_info；也可传文档名 goods
+        tool_name(str): 工具名，如 get_goods_info: 也可传文档名 goods
     Returns:
         Markdown 文档内容
     """
     name_map = {
         "get_goods_info": "goods.md",
+        "get_inventory_data": "inventory.md",
     }
     filename = name_map.get(tool_name, f"{tool_name}.md")
     path = DOC_DIR / filename

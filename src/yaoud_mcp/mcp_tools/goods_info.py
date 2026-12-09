@@ -1,15 +1,15 @@
 """
 商品信息
+    - get_goods_info: 获取商品信息
 """
 
-import json
 from mcp.server.fastmcp import Context
 from yaoud_mcp.mcp_tools.auth import resolve_auth
 from yaoud_mcp.server import mcp
-from typing import Any, Optional, List, Annotated
+from typing import Any, Optional, List, Annotated, Dict
 from pydantic import Field
-from yaoud_mcp.api.virtue_bright.product.bs import goods_page_list
-from yaoud_mcp.erp_tools.data_process.goods_data import goods_data_process
+from yaoud_mcp.api.virtue_bright.product import goods_page_list
+from yaoud_mcp.erp_tools.data_process import goods_data_process
 
 
 @mcp.tool(
@@ -28,7 +28,7 @@ async def get_goods_info(
     goods_barcode: Annotated[Optional[str], Field(description="商品条码")] = None,
     current: Annotated[int, Field(description="当前页码")] = 1,
     size: Annotated[int, Field(description="每页条数")] = 10,
-) -> str | dict[str, Any]:
+) -> str | Dict[str, Any]:
     """
         获取商品信息
         Args:
@@ -46,7 +46,7 @@ async def get_goods_info(
     auth = await resolve_auth(ctx)
     authorization = auth.get("authorization")
     if not authorization:
-        return json.dumps(auth)
+        return auth
     tenant_id = auth.get("currentStatus")['tenantId']
     result = await goods_page_list(
         authorization=authorization,

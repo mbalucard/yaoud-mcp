@@ -2,6 +2,7 @@
 库存数据处理
     - inventory_data_process: 库存数据处理
     - inventory_audit_data_process: 库存盘点数据处理
+    - inventory_audit_summary_data_process: 库存盘点汇总数据处理
 """
 
 
