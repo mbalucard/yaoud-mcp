@@ -16,9 +16,9 @@ r_link = RedisManager()
 
 
 async def change_organ(
-    username: Optional[str],
-    authorization: Optional[str],
-    organ_id: Optional[int] = None,) -> dict:
+        username: Optional[str],
+        authorization: Optional[str],
+        organ_id: Optional[int] = None,) -> dict:
     """
     切换机构
     Args:
@@ -68,6 +68,8 @@ async def get_main_organ(
                 "id": item.get('id'),
                 "code": item.get('code'),
                 "name": item.get('name'),
+                "bizType": item.get('bizType'),  # 业务类型
+                "typeName": item.get('typeName'),
             }
             organ_list.append(item_dict)
         return organ_list
@@ -76,9 +78,9 @@ async def get_main_organ(
 
 
 async def login_erp(
-    username: Optional(str),
-    password: Optional(str),
-    organ_id: Optional(str) = None,):
+        username: Optional(str),
+        password: Optional(str),
+        organ_id: Optional(str) = None,):
     """
     登录ERP系统
     Args:
@@ -119,7 +121,7 @@ async def login_erp(
         )
         if isinstance(organ_list, list) and organ_list:
             organ_ids = [item.get("id")
-                         for item in organ_list if item.get("code") == "01"]
+                         for item in organ_list if item.get("bizType") == 2]
             if organ_ids:
                 organ_id = int(organ_ids[0])
 

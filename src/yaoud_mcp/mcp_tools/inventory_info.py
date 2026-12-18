@@ -49,7 +49,7 @@ async def get_inventory_data(
         is_summary=is_summary,
     )
     data = result.get('data')
-    if isinstance(data, dict):
+    if isinstance(data, Dict):
         records = data.get('records')
         if isinstance(records, List) and records:
             inventory_list = inventory_data_process(
