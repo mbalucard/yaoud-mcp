@@ -33,6 +33,7 @@ def get_tool_docs(
     name_map = {
         "get_goods_info": "goods.md",
         "get_inventory_data": "inventory.md",
+        "get_warehouse_info": "warehouse.md",
     }
     filename = name_map.get(tool_name, f"{tool_name}.md")
     path = DOC_DIR / filename

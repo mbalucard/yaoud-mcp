@@ -6,10 +6,12 @@
 from mcp.server.fastmcp import Context
 from yaoud_mcp.mcp_tools.auth import resolve_auth
 from yaoud_mcp.server import mcp
-from typing import Any, Optional, List, Annotated, Dict
+from typing import Any, List, Annotated, Dict
 from pydantic import Field
 from yaoud_mcp.api.virtue_bright.infra import get_employee_list
 from yaoud_mcp.erp_tools.data_process import employee_data_process
+
+#! 还未构建文档
 
 
 @mcp.tool(
@@ -20,8 +22,9 @@ from yaoud_mcp.erp_tools.data_process import employee_data_process
 )
 async def get_brief_employee_list(
     ctx: Context,
-    keyword: Annotated[str, Field(description="人员姓名(支持模糊查询)，编号，账号，电话")] = None,
-)->str | Dict[str, Any]:
+    keyword: Annotated[str, Field(
+        description="人员姓名(支持模糊查询)，编号，账号，电话")],
+) -> str | Dict[str, Any]:
     """
     获取员工简易信息列表
     Args:

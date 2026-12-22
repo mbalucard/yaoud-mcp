@@ -7,7 +7,7 @@
 """
 
 from httpx import AsyncClient
-from typing import Optional, List
+from typing import Optional, List, Literal
 
 from configs.api_config import yaoud_env
 from yaoud_mcp.api.virtue_bright.general_tools import timestamp
@@ -214,6 +214,7 @@ async def _result_data_processing(
 async def warehouse_information(
         authorization: str,
         tenant_id: Optional[int] = None,
+        types: Optional(Literal[1, 2]) = None,
         current: int = 1,
         size: int = 20,
         keyword: Optional[str] = None,):
@@ -222,6 +223,8 @@ async def warehouse_information(
     Args:
         authorization (str): 授权token
         tenant_id (Optional[int]): 租户ID
+        types (Literal[1, 2]): 仓库类型
+            - 1-门店仓 2-企业仓
         current (int): 当前页码
         size (int): 每页大小
         keyword (Optional[str]): 模糊查询
@@ -239,6 +242,7 @@ async def warehouse_information(
         "current": current,
         "size": size,
         "keyword": keyword,
+        "types": types,  #! 这个参数只影响了返回数据中的total，明细并未有任何变化。头疼
         "status": 0,  # 0-启用，1-禁用
         "_t": timestamp(),
     }
